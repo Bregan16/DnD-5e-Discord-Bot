@@ -3,8 +3,8 @@ import path from 'node:path';
 import {
 	Collection,
 } from 'discord.js';
-import { GraphQLClient } from '../utility';
-import { allCharactersQuery, completeCharacterDataQuery } from './constGraphQl';
+// import { GraphQLClient } from '../utility';
+// import { allCharactersQuery, completeCharacterDataQuery } from './constGraphQl';
 
 export default async function CharacterManager(discordClient: DiscordClient, rootPath: string) {
 	discordClient.characters = new Collection<string, CharacterEntry>();
@@ -14,10 +14,10 @@ export default async function CharacterManager(discordClient: DiscordClient, roo
 	// 	  ${allCharactersQuery}
 	// 	}
 	// `);
-	// console.log('## allChars', allChars);
+	// console.log('## allChars', allChars );
 	//
 	// for (const char of allChars.getAllCharacters) {
-	// 	console.log('## ', char.id);
+	// 	console.log('## ',  char.id);
 	// 	const charData = await GraphQLClient(`
 	// 	{
 	// 		getCharacter(id: "${char.id}")
@@ -28,9 +28,8 @@ export default async function CharacterManager(discordClient: DiscordClient, roo
 	// 	parsedData.character.combatStats.turn = {
 	// 		action: false,
 	// 		bonusAction: false,
-	// 		advantage: false,
+	// 		advantage: false
 	// 	};
-	// 	console.log('## discordId ', parsedData.character.basicInfo.discordId)
 	// 	discordClient.characters.set(parsedData.character.basicInfo.discordId, parsedData);
 	// }
 
@@ -45,7 +44,7 @@ export default async function CharacterManager(discordClient: DiscordClient, roo
 		parsedData.character.combatStats.turn = {
 			action: false,
 			bonusAction: false,
-			advantage: false,
+			advantage: false
 		};
 		discordClient.characters.set(parsedData.character.basicInfo.discordId, parsedData);
 		console.log('## Load character:', parsedData.character.basicInfo)

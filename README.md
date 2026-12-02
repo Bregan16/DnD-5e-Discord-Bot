@@ -77,6 +77,20 @@ The commands are defined in `src/commands.ts` and include:
 - `/challenge` - Challenge to rock-paper-scissors
 - `/char_info` - Get character information
 
+Spell lookups use the D&D 5e 2024 GraphQL API:
+- `/spell name:Fire Bolt` - Show a spell's description and details, including its school.
+- `/spelllist class:Wizard` - Show the class's spells, sorted by level and name,
+  including each spell's index and school. Each level has its own headline and
+  embed in one private reply. Lists exceeding Discord's embed limits are attached
+  as a complete text file, grouped by level.
+- `/spelllist school:Evocation` - Show spells from a spell school in the same format.
+  Both options offer predefined dropdown choices for the API's 12 classes and 8 schools.
+  Provide either `class` or `school`, not both.
+  Spell lists include a clickable `/spell` command shortcut; enter the spell name
+  after clicking it. If the shortcut cannot be resolved, `/spell` is shown as plain text.
+  Each spell also includes a command such as `/spell name:Fire Bolt` for manual
+  copying, both in embeds and in the text attachment.
+
 ### Run the bot
 
 After registering commands, run the bot in development mode:
@@ -112,6 +126,61 @@ npm run test:watch
 ## GraphQL
 - https://medium.com/@tokosbex/graphql-and-node-js-part-1-f54669498383
 - https://medium.com/@tokosbex/node-js-and-graphql-part-2-14583be41620
+- https://docs.dnd5eapi.co/tutorials/beginner/graphql
+- https://studio.apollographql.com/sandbox/explorer
+
+
+```bash
+query Monsters2024($index: String!, $spellIndex2: String!, $spellIndex3: String!) {
+    spell(index: $spellIndex2) {
+      name
+      description
+      range
+      level
+      higher_level
+      duration
+      ritual
+      material
+      attack_type
+      casting_time
+    }
+    spells {
+      name
+      index
+    }
+    monster2024(index: $index) {
+      name
+      hit_dice
+      hit_points
+      actions {
+        name
+        damage {
+          ... on Damage {
+            damage_dice
+            damage_type {
+              name
+            }
+          }
+        }
+      }
+    }
+    classes {
+      name
+      subclasses {
+        name
+      }
+    }
+    monsters2024 {
+      name
+    }
+  }
+}
+Variables:
+{
+  "index": "adult-black-dragon",
+  "spellIndex2": "hunters-mark"
+}
+```
 
 ## MongoDB character model
 
