@@ -44,7 +44,14 @@ export default {
 		}
 
 		if (subcommand === 'roll') {
-			const result = doAbilityCheck(character, 'dexterity');
+			const hasAlert = character.feats.includes('Alert');
+			const proficiencyBonus = character.basicInfo.proficiencyBonus;
+			const result = doAbilityCheck(
+				character,
+				'dexterity',
+				undefined,
+				hasAlert ? proficiencyBonus : 0,
+			);
 			discordClient.combat.addCharacterToInitiative(character, result.total);
 			await interaction.reply({
 				content: `${character.basicInfo.name} rolled initiative: **${result.rendered}**`,

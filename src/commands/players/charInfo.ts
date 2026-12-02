@@ -25,27 +25,26 @@ const createField = (props: CreateFieldProps): APIEmbedField => {
 const createEmbedFromCharacter = (character: CharacterEntry['character'] | undefined) => {
 	const embed = {
 		color: 0x0099ff,
-		title: `__**${character?.basicInfo.name}**__ Level ${character?.basicInfo.level} ${character?.basicInfo.class}`,
+		title: `__**${character?.basicInfo.name}**__ Level ${character?.basicInfo.level} (${character?.basicInfo.class})`,
 		fields: [] as APIEmbedField[],
 	};
 	const proficiencyBonus = character?.basicInfo.proficiencyBonus ?? 0;
-	const str = character?.abilityScores.strength.totalScore ?? 0;
-	const dex = character?.abilityScores.dexterity.totalScore ?? 0;
-	const dexMod = character?.abilityScores.dexterity.modifier ?? 0;
-	const con = character?.abilityScores.constitution.totalScore ?? 0;
-	const int = character?.abilityScores.intelligence.totalScore ?? 0;
-	const wis = character?.abilityScores.wisdom.totalScore ?? 0;
-	const cha = character?.abilityScores.charisma.totalScore ?? 0;
+	const str = character?.abilityScores.strength;
+	const dex = character?.abilityScores.dexterity;
+	const con = character?.abilityScores.constitution;
+	const int = character?.abilityScores.intelligence;
+	const wis = character?.abilityScores.wisdom;
+	const cha = character?.abilityScores.charisma;
 
 	embed.fields.push(createField({
 		fieldName: 'Ability Scores',
 		fieldValues: [
-			{ key: '💪 St', value: str },
-			{ key: '🖐 De', value: dex },
-			{ key: '🕺 Co', value: con },
-			{ key: '🧠 In', value: int },
-			{ key: '👁️‍🗨️ Wi', value: wis },
-			{ key: '💋 Ch', value: cha },
+			{ key: '💪 St', value: `${str?.totalScore} (${(str?.modifier ?? 0)})` },
+			{ key: '🖐  De', value: `${dex?.totalScore} (${(dex?.modifier ?? 0)})` },
+			{ key: '🕺 Co', value: `${con?.totalScore} (${(con?.modifier ?? 0)})` },
+			{ key: '🧠 In', value: `${int?.totalScore} (${(int?.modifier ?? 0)})` },
+			{ key: '👁️‍🗨️ Wi', value: `${wis?.totalScore} (${(wis?.modifier ?? 0)})` },
+			{ key: '💋 Ch', value: `${cha?.totalScore} (${(cha?.modifier ?? 0)})` },
 		],
 		isInline: true,
 	}));
@@ -58,12 +57,12 @@ const createEmbedFromCharacter = (character: CharacterEntry['character'] | undef
 	embed.fields.push(createField({
 		fieldName: 'Saving Throw',
 		fieldValues: [
-			{ key: '💪 St', value: `${str + (strPro ? proficiencyBonus : 0)}${(strPro ? '*' : '')}` },
-			{ key: '🖐 De', value: `${dex + (dexPro ? proficiencyBonus : 0)}${(dexPro ? '*' : '')}` },
-			{ key: '🕺 Co', value: `${con + (conPro ? proficiencyBonus : 0)}${(conPro ? '*' : '')}` },
-			{ key: '🧠 In', value: `${int + (intPro ? proficiencyBonus : 0)}${(intPro ? '*' : '')}` },
-			{ key: '👁️‍🗨️ Wi', value: `${wis + (wisPro ? proficiencyBonus : 0)}${(wisPro ? '*' : '')}` },
-			{ key: '💋 Ch', value: `${cha + (chaPro ? proficiencyBonus : 0)}${(chaPro ? '*' : '')}` },
+			{ key: '💪 St', value: `${(str?.modifier ?? 0) + (strPro ? proficiencyBonus : 0)}${(strPro ? '*' : '')}` },
+			{ key: '🖐  De', value: `${(dex?.modifier ?? 0) + (dexPro ? proficiencyBonus : 0)}${(dexPro ? '*' : '')}` },
+			{ key: '🕺 Co', value: `${(con?.modifier ?? 0) + (conPro ? proficiencyBonus : 0)}${(conPro ? '*' : '')}` },
+			{ key: '🧠 In', value: `${(int?.modifier ?? 0) + (intPro ? proficiencyBonus : 0)}${(intPro ? '*' : '')}` },
+			{ key: '👁️‍🗨️ Wi', value: `${(wis?.modifier ?? 0) + (wisPro ? proficiencyBonus : 0)}${(wisPro ? '*' : '')}` },
+			{ key: '💋 Ch', value: `${(cha?.modifier ?? 0) + (chaPro ? proficiencyBonus : 0)}${(chaPro ? '*' : '')}` },
 		],
 		isInline: true,
 	}));
@@ -77,7 +76,7 @@ const createEmbedFromCharacter = (character: CharacterEntry['character'] | undef
 		],
 		isInline: true,
 	}));
-	const armorClass = 10 + ((character?.armorAndDefense?.armor?.armorClassBonus ?? 0) + dexMod);
+	const armorClass = 10 + ((character?.armorAndDefense?.armor?.armorClassBonus ?? 0) + (dex?.modifier ?? 0));
 	const armor = character?.armorAndDefense.armor?.name ?? 'None';
 	const shieldEntry = character?.armorAndDefense.shield;
 	const shield = typeof shieldEntry === 'string' ? shieldEntry : shieldEntry?.name ?? 'None';
@@ -89,7 +88,7 @@ const createEmbedFromCharacter = (character: CharacterEntry['character'] | undef
 			{ key: 'AC', value: armorClass },
 			{ key: 'Armor', value: armor },
 			{ key: 'Shield', value: shield },
-			{ key: 'Weapons', value: weapons.map(weapon => weapon.name).join(', ') },
+			{ key: 'Weapons', value: weapons.map(weapon => weapon.displayName).join(', ') },
 		],
 		isInline: true,
 	}));

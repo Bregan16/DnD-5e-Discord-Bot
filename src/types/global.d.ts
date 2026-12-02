@@ -50,6 +50,7 @@ declare global {
       basicInfo: {
         discordId: string;
         name: string;
+        player: string;
         class: string;
         species: string;
         subspecies: string;
@@ -59,6 +60,7 @@ declare global {
         alignment: string;
         background: string;
       };
+      feats: string[];
       abilityScores: {
         strength: AbilityEntry;
         dexterity: AbilityEntry;

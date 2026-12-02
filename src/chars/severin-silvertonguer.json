@@ -1,0 +1,322 @@
+{
+  "character": {
+    "basicInfo": {
+      "discordId": "jens6320",
+      "name": "Severin Silvertongue",
+      "player": "Jens",
+      "class": "Bard 1/ Warlock 1",
+      "species": "Human",
+      "subspecies": "",
+      "level": 2,
+      "experience": 0,
+      "proficiencyBonus": 2,
+      "alignment": "Chaotic Neutral",
+      "background": "Wayfarer"
+    },
+    "feats": ["Tough", "Lucky"],
+    "abilityScores": {
+      "strength": {
+        "baseScore": 8,
+        "totalScore": 8,
+        "modifier": -1
+      },
+      "dexterity": {
+        "baseScore": 14,
+        "totalScore": 14,
+        "modifier": 2
+      },
+      "constitution": {
+        "baseScore": 15,
+        "totalScore": 15,
+        "modifier": 2
+      },
+      "intelligence": {
+        "baseScore": 10,
+        "totalScore": 10,
+        "modifier": 0
+      },
+      "wisdom": {
+        "baseScore": 10,
+        "totalScore": 10,
+        "modifier": 0
+      },
+      "charisma": {
+        "baseScore": 17,
+        "totalScore": 17,
+        "modifier": 3
+      }
+    },
+    "proficiencies": {
+      "savingThrows": {
+        "strength": {
+          "isProficient": false
+        },
+        "dexterity": {
+          "isProficient": true
+        },
+        "constitution": {
+          "isProficient": false
+        },
+        "intelligence": {
+          "isProficient": false
+        },
+        "wisdom": {
+          "isProficient": false
+        },
+        "charisma": {
+          "isProficient": true
+        }
+      },
+      "skills": [
+        {
+          "name": "Acrobatics",
+          "ability": "Dexterity",
+          "isProficient": true
+        },
+        {
+          "name": "Animal Handling",
+          "ability": "Wisdom",
+          "isProficient": false
+        },
+        {
+          "name": "Arcana",
+          "ability": "Intelligence",
+          "isProficient": false
+        },
+        {
+          "name": "Athletics",
+          "ability": "Strength",
+          "isProficient": false
+        },
+        {
+          "name": "Deception",
+          "ability": "Charisma",
+          "isProficient": true
+        },
+        {
+          "name": "History",
+          "ability": "Intelligence",
+          "isProficient": false
+        },
+        {
+          "name": "Insight",
+          "ability": "Wisdom",
+          "isProficient": true
+        },
+        {
+          "name": "Intimidation",
+          "ability": "Charisma",
+          "isProficient": false
+        },
+        {
+          "name": "Investigation",
+          "ability": "Intelligence",
+          "isProficient": false
+        },
+        {
+          "name": "Medicine",
+          "ability": "Wisdom",
+          "isProficient": false
+        },
+        {
+          "name": "Nature",
+          "ability": "Intelligence",
+          "isProficient": false
+        },
+        {
+          "name": "Perception",
+          "ability": "Wisdom",
+          "isProficient": true
+        },
+        {
+          "name": "Performance",
+          "ability": "Charisma",
+          "isProficient": false
+        },
+        {
+          "name": "Persuasion",
+          "ability": "Charisma",
+          "isProficient": true
+        },
+        {
+          "name": "Religion",
+          "ability": "Intelligence",
+          "isProficient": false
+        },
+        {
+          "name": "Sleight of Hand",
+          "ability": "Dexterity",
+          "isProficient": false
+        },
+        {
+          "name": "Stealth",
+          "ability": "Dexterity",
+          "isProficient": true
+        },
+        {
+          "name": "Survival",
+          "ability": "Wisdom",
+          "isProficient": false
+        }
+      ]
+    },
+    "hitPoints": {
+      "hitDice": "1d8 1d8",
+      "hitDiceCount": 2,
+      "maximumHP": 21,
+      "currentHP": 21,
+      "temporaryHP": 0
+    },
+    "armorAndDefense": {
+      "calculation": "10 (unarmored) + 2 (DEX modifier) + 2 (leather armor)",
+      "armor": {
+        "name": "Studded Leather Armor",
+        "armorClassBonus": 2,
+        "weight": 13,
+        "cost": {
+          "gold": 45,
+          "silver": 0,
+          "copper": 0
+        }
+      },
+      "shield": "Shield",
+      "speed": {
+        "value": 30,
+        "unit": "feet"
+      }
+    },
+    "combatStats": {
+      "weapon_proficiencies": {
+        "Simple": true
+      }
+    },
+    "weapons": [
+      {
+        "name": "dagger",
+        "displayName": "Dagger",
+        "proficiency": "Simple",
+        "damage": "1d4",
+        "damageType": "Piercing",
+        "magic": 0,
+        "mastery": ["Nick"],
+        "properties": ["Finesse", "Light", "Thrown 80/320"],
+        "Weight": 1,
+        "cost": {
+          "gold": 2,
+          "silver": 0,
+          "copper": 0
+        }
+      },
+      {
+        "name": "rapier",
+        "displayName": "Rapier",
+        "proficiency": "Martial",
+        "damage": "1d8",
+        "damageType": "Piercing",
+        "magic": 0,
+        "mastery": ["Vex"],
+        "properties": ["Finesse"],
+        "Weight": 2,
+        "cost": {
+          "gold": 25,
+          "silver": 0,
+          "copper": 0
+        }
+      }
+    ],
+    "classFeatures": [
+      {
+        "name": "Spellcasting",
+        "description": "You have learned to use the magical essence of nature to cast spells, much the way a druid does. You know two cantrips of your choice from the Ranger spell list. You prepare spells equal to your Wisdom modifier + half your Ranger level (rounded down, minimum of one spell)."
+      },
+      {
+        "name": "Fighting Style",
+        "selected": "Archery",
+        "description": "You gain a +2 bonus to attack rolls you make with ranged weapons."
+      },
+      {
+        "name": "Weapon Mastery",
+        "description": "Your training with weapons allows you to use them with exceptional skill. You gain a special benefit when you attack with a weapon you're proficient with and the weapon has the mastery property."
+      }
+    ],
+    "speciesTraits": [
+      {
+        "name": "Ability Score Increase",
+        "description": "When determining your ability scores, increase one score by 2 and another score by 1, or increase three different scores by 1. You can't increase an ability score above 20 using this feature unless your description states otherwise."
+      },
+      {
+        "name": "Creature Type",
+        "description": "You are a Humanoid."
+      },
+      {
+        "name": "Size",
+        "description": "You are Small."
+      },
+      {
+        "name": "Speed",
+        "description": "Your walking speed is 30 feet."
+      },
+      {
+        "name": "Darkvision",
+        "range": "60 feet",
+        "description": "You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray."
+      },
+      {
+        "name": "Gnome Cunning",
+        "description": "You have advantage on saving throws you make against spells and magical effects."
+      },
+      {
+        "name": "Speak with Small Beasts",
+        "description": "Through sounds and gestures, you can communicate simple ideas with Small or smaller beasts."
+      }
+    ],
+    "languages": [
+      "Common",
+      "Draconic"
+    ],
+    "equipment": {
+      "armor": "Studded Leather Armor",
+      "shield": "Shield",
+      "weapons": [
+        "Rapier",
+        "Dagger",
+        "Dagger"
+      ],
+      "gear": [
+        "Musical Instrument",
+        "Entertainer's Pack",
+        "Thieves' Tools",
+        "Gaming Set",
+        "Bedroll",
+        "Drum",
+        "Shawm",
+        "Flute",
+        "Pouches",
+        "Traveler Clothes"
+      ],
+      "treasure": {
+        "goldPieces": 35,
+        "silverPieces": 0,
+        "copperPieces": 0
+      }
+    },
+    "spellcasting": {
+      "spellcastingAbility": "Charisma",
+      "spellSaveDC": 13,
+      "spellAttackBonus": 5,
+      "spellcastingModifier": 3,
+      "cantrips": [
+        {
+          "name": "Eldritch Blast",
+          "damage": "1d10",
+          "damageType": "Force",
+          "range": "120 feet",
+          "castingTime": "1 action"
+        }
+      ],
+      "spellsKnown": 6,
+      "spellsPerDay": "2"
+    },
+    "notes": ""
+  }
+}

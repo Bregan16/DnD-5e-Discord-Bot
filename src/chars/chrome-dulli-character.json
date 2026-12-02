@@ -3,7 +3,8 @@
     "basicInfo": {
       "discordId": "bregan1971",
       "name": "Chrome Dulli",
-      "class": "Rogue",
+      "player": "Dulli",
+      "class": "Rogue 1",
       "species": "Gnome",
       "subspecies": "Forest Gnome",
       "level": 1,
@@ -12,6 +13,7 @@
       "alignment": "Chaotic Good",
       "background": "Haunted One"
     },
+    "feats": ["Tough"],
     "abilityScores": {
       "strength": {
         "baseScore": 10,
