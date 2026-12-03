@@ -2,7 +2,7 @@
   "character": {
     "basicInfo": {
       "discordId": "starlite2023",
-      "name": "Chrome Dulli",
+      "name": "Cassian",
       "player": "Walter",
       "class": "Paladin 1/ Warlock 1",
       "species": "Human",
@@ -11,20 +11,19 @@
       "experience": 0,
       "proficiencyBonus": 2,
       "alignment": "Chaotic Good",
-      "background": "Haunted One"
+      "background": "Acolyte"
     },
     "feats": ["Tough"],
     "abilityScores": {
       "strength": {
-        "baseScore": 10,
-        "modifier": 0,
-        "totalScore": 10
+        "baseScore": 13,
+        "modifier": 1,
+        "totalScore": 13
       },
       "dexterity": {
-        "baseScore": 15,
-        "speciesBonus": 2,
-        "totalScore": 17,
-        "modifier": 3
+        "baseScore": 10,
+        "totalScore": 10,
+        "modifier": 0
       },
       "constitution": {
         "baseScore": 14,
@@ -32,20 +31,19 @@
         "totalScore": 14
       },
       "intelligence": {
-        "baseScore": 12,
-        "modifier": 1,
-        "totalScore": 12
-      },
-      "wisdom": {
-        "baseScore": 14,
-        "speciesBonus": 1,
-        "totalScore": 15,
-        "modifier": 2
-      },
-      "charisma": {
         "baseScore": 8,
         "modifier": -1,
         "totalScore": 8
+      },
+      "wisdom": {
+        "baseScore": 12,
+        "totalScore": 12,
+        "modifier": 1
+      },
+      "charisma": {
+        "baseScore": 17,
+        "modifier": 3,
+        "totalScore": 17
       }
     },
     "proficiencies": {
@@ -54,33 +52,31 @@
           "isProficient": false
         },
         "dexterity": {
-          "isProficient": true
+          "isProficient": false
         },
         "constitution": {
           "isProficient": false
         },
         "intelligence": {
-          "isProficient": true
+          "isProficient": false
         },
         "wisdom": {
-          "isProficient": false
+          "isProficient": true
         },
         "charisma": {
-          "isProficient": false
+          "isProficient": true
         }
       },
       "skills": [
         {
           "name": "Acrobatics",
           "ability": "Dexterity",
-          "isProficient": true,
-          "note": "Proficient"
+          "isProficient": false,
         },
         {
           "name": "Animal Handling",
           "ability": "Wisdom",
-          "isProficient": true,
-          "note": "Proficient"
+          "isProficient": false
         },
         {
           "name": "Arcana",
@@ -90,7 +86,7 @@
         {
           "name": "Athletics",
           "ability": "Strength",
-          "isProficient": false
+          "isProficient": true
         },
         {
           "name": "Deception",
@@ -105,7 +101,7 @@
         {
           "name": "Insight",
           "ability": "Wisdom",
-          "isProficient": false
+          "isProficient": true
         },
         {
           "name": "Intimidation",
@@ -130,8 +126,7 @@
         {
           "name": "Perception",
           "ability": "Wisdom",
-          "isProficient": true,
-          "note": "Proficient"
+          "isProficient": true
         },
         {
           "name": "Performance",
@@ -141,7 +136,7 @@
         {
           "name": "Persuasion",
           "ability": "Charisma",
-          "isProficient": false
+          "isProficient": true
         },
         {
           "name": "Religion",
@@ -156,29 +151,35 @@
         {
           "name": "Stealth",
           "ability": "Dexterity",
-          "isProficient": true,
-          "note": "Proficient"
+          "isProficient": false
         },
         {
           "name": "Survival",
           "ability": "Wisdom",
-          "isProficient": true,
-          "note": "Proficient"
+          "isProficient": false
         }
       ]
     },
     "hitPoints": {
-      "hitDice": "1d8",
-      "hitDiceCount": 1,
-      "maximumHP": 10,
-      "currentHP": 10,
-      "temporaryHP": 0,
-      "calculation": "8 (Rogue hit die) + 2 (CON modifier)"
+      "hitDice": "1d10 1d8",
+      "hitDiceCount": 2,
+      "maximumHP": 23,
+      "currentHP": 23,
+      "temporaryHP": 0
     },
     "armorAndDefense": {
-      "calculation": "10 (unarmored) + 3 (DEX modifier)",
-      "armor": null,
-      "shield": "None",
+      "calculation": "10 (unarmored) + 0 (DEX modifier) + 6 (chain mail)",
+      "armor": {
+        "name": "Chain Mail",
+        "armorClassBonus": 6,
+        "weight": 55,
+        "cost": {
+          "gold": 75,
+          "silver": 0,
+          "copper": 0
+        }
+      },
+      "shield": "Shield",
       "speed": {
         "value": 30,
         "unit": "feet"
@@ -192,41 +193,9 @@
     },
     "weapons": [
       {
-        "name": "scimitar",
-        "displayName": "Scimitar of speed",
-        "proficiency": "Martial",
-        "damage": "1d6",
-        "damageType": "Slashing",
-        "magic": 0,
-        "mastery": ["Nick"],
-        "properties": ["Finesse", "Light"],
-        "Weight": 3,
-        "cost": {
-          "gold": 25,
-          "silver": 0,
-          "copper": 0
-        }
-      },
-      {
-        "name": "shortsword",
-        "displayName": "Shortsword",
-        "proficiency": "martial",
-        "damage": "1d6",
-        "damageType": "Piercing",
-        "magic": 1,
-        "mastery": ["Vex"],
-        "properties": ["Finesse", "Light", "Magic"],
-        "Weight": 2,
-        "cost": {
-          "gold": 10,
-          "silver": 0,
-          "copper": 0
-        }
-      },
-      {
         "name": "longsword",
         "displayName": "Longsword",
-        "proficiency": "martial",
+        "proficiency": "Martial",
         "damage": "1d8",
         "damageType": "Slashing",
         "magic": 0,
@@ -240,17 +209,17 @@
         }
       },
       {
-        "name": "shortbow",
-        "displayName": "Shortbow",
+        "name": "javelin",
+        "displayName": "Javelin",
         "proficiency": "Simple",
         "damage": "1d6",
         "damageType": "Piercing",
-        "magic": 1,
-        "mastery": ["Vex"],
-        "properties": ["Ammunition", "Two-handed", "Range 80/320", "Magic"],
+        "magic": 0,
+        "mastery": ["Slow"],
+        "properties": ["Light", "Thrown 30/120"],
         "Weight": 2,
         "cost": {
-          "gold": 25,
+          "gold": 5,
           "silver": 0,
           "copper": 0
         }
@@ -304,7 +273,8 @@
     ],
     "languages": [
       "Common",
-      "Gnomish"
+      "",
+      ""
     ],
     "equipment": {
       "armor": "Leather Armor",
@@ -313,32 +283,42 @@
         "Shortsword"
       ],
       "gear": [
-        "Quiver with 20 arrows",
-        "Dungeoneer's Pack",
-        "Bedroll",
+        "Priest's Pack",
+        "Calligrapher’s Supplies",
         "Rope (50 ft)",
-        "Tinker's Tools",
+        "Book (prayers)",
         "Traveler's Clothes",
-        "Backpack",
-        "Waterskin"
+        "Holy Symbol,",
+        "Parchment (10 sheets)"
       ],
       "treasure": {
-        "goldPieces": 5,
+        "goldPieces": 55,
         "silverPieces": 0,
-        "copperPieces": 0
+        "copperPieces": 10
       }
     },
     "spellcasting": {
-      "spellcastingAbility": "Wisdom",
+      "spellcastingAbility": "Charisma",
       "spellSaveDC": 12,
       "spellAttackBonus": 4,
       "cantrips": [
         {
-          "name": "Produce Flame",
-          "damage": "1d8",
-          "damageType": "Fire",
-          "range": "30 feet",
-          "castingTime": "1 action"
+          "name" : "Balde Ward",
+          "range": "Self",
+          "castingTime": "1 reaction",
+          "description": "When a creature you can see attacks you with a melee attack, you can use your reaction to grant yourself a +2 bonus to AC against that attack, potentially causing the attack to miss you. You can use this reaction a number of times equal to your Charisma modifier (minimum of once). You regain all expended uses when you finish a long rest."
+        },
+        {
+          "name" : "Eldritch Blast",
+          "range": "120 feet",
+          "castingTime": "1 action",
+          "description": "A beam of crackling energy streaks toward a creature within range. Make a ranged spell attack against the target. On a hit, the target takes 1d10 force damage. The spell creates more than one beam when you reach higher levels: two beams at 5th level, three beams at 11th level, and four beams at 17th level. You can direct the beams at the same target or at different ones. Make a separate attack      roll for each beam."
+        },
+        {
+          "name": "Resistance",
+          "range": "Touch",
+          "castingTime": "1 action",
+          "description": "You touch one willing creature. Once before the spell ends, the target can roll a d4 and add the number rolled to one saving throw of its choice. The spell then ends."
         },
         {
           "name": "Guidance",
@@ -347,8 +327,34 @@
           "description": "You touch one creature within range. Once before the spell ends, the target can roll a d4 and add the number rolled to one ability check of its choice."
         }
       ],
-      "spellsKnown": 0,
-      "spellsPerDay": "Level 1 Rangers know 2 cantrips and prepare spells equal to WIS modifier (2) + half Ranger level (0) = 2 spells prepared. Spellcasting gained at level 1 (2024 rules)."
+      "spellList": [
+        {
+          "name" : "Bless",
+          "range": "30 feet",
+          "castingTime": "1 action",
+          "description": "You bless up to three creatures of your choice within range. Whenever a target makes an attack roll or a saving throw before the spell ends, the target can roll a d4 and add the number rolled to the attack roll or saving throw. The spell ends if the target is ever outside the spell's range or if it has no more than 0 hit points."
+        },
+        {
+          "name" : "Searing Smite",
+          "range": "Self",
+          "castingTime": "1 bonus action",
+          "description": "The next time you hit a creature with a melee weapon attack during this spell's duration, your weapon flares with white-hot intensity, and the attack deals an extra 1d6 fire damage to the target. Additionally, the target must make a Constitution saving throw. On a failed save, it catches fire. At the start of each of its turns until the spell ends, the target takes 1d6 fire damage. A creature can end this effect by using its action to make a melee attack against the burning creature or by using its action to douse the fire. The spell ends if the target is ever outside the spell's range or if it has no more than 0 hit points."
+        },
+        {
+          "name" : "Cure Wounds",
+          "range": "Touch",
+          "castingTime": "1 action",
+          "description": "A creature you touch regains a number of hit points equal to 1d8 + your spellcasting ability modifier. This spell has no effect on undead or constructs. The spell ends if the target is ever outside the spell's range or if it has no more than 0 hit points."
+        },
+        {
+          "name" : "Witch Bolt",
+          "range": "30 feet",
+          "castingTime": "1 action",
+          "description": "A beam of crackling, blue energy lances out toward a creature within range, forming a sustained arc of lightning between you and the target. Make a ranged spell attack against that creature. On a hit, the target takes 1d12 lightning damage, and on each of your turns for the duration, you can use your action to deal 1d12 lightning damage to the target automatically. The spell ends if you use your action to do anything else. The spell also ends if the target is ever outside the spell's range or if it has no more than 0 hit points."
+        }
+      ],
+      "spellsKnown": 2,
+      "spellsPerDay": "1"
     },
     "notes": "This is a level 1 Forest Gnome Ranger optimized for ranged combat with high Dexterity and Wisdom scores. The Archery fighting style and high DEX provide excellent accuracy with ranged weapons."
   }
