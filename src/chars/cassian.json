@@ -71,7 +71,7 @@
         {
           "name": "Acrobatics",
           "ability": "Dexterity",
-          "isProficient": false,
+          "isProficient": false
         },
         {
           "name": "Animal Handling",
