@@ -2,7 +2,7 @@
   "character": {
     "basicInfo": {
       "discordId": "bolitho76_sven",
-      "name": "Chrome Dulli",
+      "name": "Thalor Schattenhain",
       "player": "Sven",
       "class": "Druid 2",
       "species": "Human",
@@ -11,36 +11,34 @@
       "experience": 0,
       "proficiencyBonus": 2,
       "alignment": "Chaotic Good",
-      "background": "Haunted One"
+      "background": "Guide"
     },
-    "feats": ["Tough"],
+    "feats": ["Alert", "Magic Initiate (Druid)"],
     "abilityScores": {
       "strength": {
-        "baseScore": 10,
-        "modifier": 0,
-        "totalScore": 10
+        "baseScore": 8,
+        "modifier": -1,
+        "totalScore": 8
       },
       "dexterity": {
-        "baseScore": 15,
-        "speciesBonus": 2,
-        "totalScore": 17,
+        "baseScore": 16,
+        "totalScore": 16,
         "modifier": 3
       },
       "constitution": {
-        "baseScore": 14,
+        "baseScore": 15,
         "modifier": 2,
-        "totalScore": 14
+        "totalScore": 15
       },
       "intelligence": {
-        "baseScore": 12,
-        "modifier": 1,
-        "totalScore": 12
+        "baseScore": 8,
+        "modifier": -1,
+        "totalScore": 8
       },
       "wisdom": {
-        "baseScore": 14,
-        "speciesBonus": 1,
-        "totalScore": 15,
-        "modifier": 2
+        "baseScore": 17,
+        "totalScore": 17,
+        "modifier": 3
       },
       "charisma": {
         "baseScore": 8,
@@ -54,7 +52,7 @@
           "isProficient": false
         },
         "dexterity": {
-          "isProficient": true
+          "isProficient": false
         },
         "constitution": {
           "isProficient": false
@@ -63,7 +61,7 @@
           "isProficient": true
         },
         "wisdom": {
-          "isProficient": false
+          "isProficient": true
         },
         "charisma": {
           "isProficient": false
@@ -73,19 +71,17 @@
         {
           "name": "Acrobatics",
           "ability": "Dexterity",
-          "isProficient": true,
-          "note": "Proficient"
+          "isProficient": false
         },
         {
           "name": "Animal Handling",
           "ability": "Wisdom",
-          "isProficient": true,
-          "note": "Proficient"
+          "isProficient": false
         },
         {
           "name": "Arcana",
           "ability": "Intelligence",
-          "isProficient": false
+          "isProficient": true
         },
         {
           "name": "Athletics",
@@ -125,13 +121,12 @@
         {
           "name": "Nature",
           "ability": "Intelligence",
-          "isProficient": false
+          "isProficient": true
         },
         {
           "name": "Perception",
           "ability": "Wisdom",
-          "isProficient": true,
-          "note": "Proficient"
+          "isProficient": true
         },
         {
           "name": "Performance",
@@ -146,7 +141,7 @@
         {
           "name": "Religion",
           "ability": "Intelligence",
-          "isProficient": true
+          "isProficient": false
         },
         {
           "name": "Sleight of Hand",
@@ -156,29 +151,27 @@
         {
           "name": "Stealth",
           "ability": "Dexterity",
-          "isProficient": true,
-          "note": "Proficient"
+          "isProficient": true
         },
         {
           "name": "Survival",
           "ability": "Wisdom",
-          "isProficient": true,
-          "note": "Proficient"
+          "isProficient": true
         }
       ]
     },
     "hitPoints": {
-      "hitDice": "1d8",
-      "hitDiceCount": 1,
-      "maximumHP": 10,
-      "currentHP": 10,
-      "temporaryHP": 0,
-      "calculation": "8 (Rogue hit die) + 2 (CON modifier)"
+      "hitDice": "2d8",
+      "hitDiceCount": 2,
+      "maximumHP": 17,
+      "currentHP": 17,
+      "temporaryHP": 0
     },
     "armorAndDefense": {
-      "calculation": "10 (unarmored) + 3 (DEX modifier)",
-      "armor": null,
-      "shield": "None",
+      "calculation": "10 (unarmored) + 3 (DEX modifier) + 1 (leather armor)",
+      "armor": "Leather Armor",
+      "armorClassBonus": 1,
+      "shield": "Shield",
       "speed": {
         "value": 30,
         "unit": "feet"
@@ -192,54 +185,6 @@
     },
     "weapons": [
       {
-        "name": "scimitar",
-        "displayName": "Scimitar of speed",
-        "proficiency": "Martial",
-        "damage": "1d6",
-        "damageType": "Slashing",
-        "magic": 0,
-        "mastery": ["Nick"],
-        "properties": ["Finesse", "Light"],
-        "Weight": 3,
-        "cost": {
-          "gold": 25,
-          "silver": 0,
-          "copper": 0
-        }
-      },
-      {
-        "name": "shortsword",
-        "displayName": "Shortsword",
-        "proficiency": "martial",
-        "damage": "1d6",
-        "damageType": "Piercing",
-        "magic": 1,
-        "mastery": ["Vex"],
-        "properties": ["Finesse", "Light", "Magic"],
-        "Weight": 2,
-        "cost": {
-          "gold": 10,
-          "silver": 0,
-          "copper": 0
-        }
-      },
-      {
-        "name": "longsword",
-        "displayName": "Longsword",
-        "proficiency": "martial",
-        "damage": "1d8",
-        "damageType": "Slashing",
-        "magic": 0,
-        "mastery": ["Sap"],
-        "properties": ["Versatile 1d10"],
-        "Weight": 3,
-        "cost": {
-          "gold": 15,
-          "silver": 0,
-          "copper": 0
-        }
-      },
-      {
         "name": "shortbow",
         "displayName": "Shortbow",
         "proficiency": "Simple",
@@ -251,6 +196,22 @@
         "Weight": 2,
         "cost": {
           "gold": 25,
+          "silver": 0,
+          "copper": 0
+        }
+      },
+      {
+        "name": "Sickle",
+        "displayName": "Scimitar of speed",
+        "proficiency": "Martial",
+        "damage": "1d4",
+        "damageType": "Slashing",
+        "magic": 0,
+        "mastery": ["Nick"],
+        "properties": ["Light"],
+        "Weight": 2,
+        "cost": {
+          "gold": 1,
           "silver": 0,
           "copper": 0
         }
@@ -304,7 +265,7 @@
     ],
     "languages": [
       "Common",
-      "Gnomish"
+      "Draconic"
     ],
     "equipment": {
       "armor": "Leather Armor",
@@ -313,25 +274,27 @@
         "Shortsword"
       ],
       "gear": [
-        "Quiver with 20 arrows",
-        "Dungeoneer's Pack",
+        "Druidic Focus",
+        "Explorer's Pack",
+        "Herbalism Kit",
+        "Cartographer’s Tools",
         "Bedroll",
-        "Rope (50 ft)",
-        "Tinker's Tools",
+        "Quiver with 20 arrows",
+        "Tent",
         "Traveler's Clothes",
-        "Backpack",
-        "Waterskin"
+        "Cartographer's Tools"
       ],
       "treasure": {
-        "goldPieces": 5,
-        "silverPieces": 0,
-        "copperPieces": 0
+        "goldPieces": 8,
+        "silverPieces": 3,
+        "copperPieces": 9
       }
     },
     "spellcasting": {
       "spellcastingAbility": "Wisdom",
-      "spellSaveDC": 12,
-      "spellAttackBonus": 4,
+      "spellSaveDC": 13,
+      "spellAttackBonus": 5,
+      "spellcastingModifier": 3,
       "cantrips": [
         {
           "name": "Produce Flame",
@@ -347,9 +310,17 @@
           "description": "You touch one creature within range. Once before the spell ends, the target can roll a d4 and add the number rolled to one ability check of its choice."
         }
       ],
+      "spellList": [
+        {
+          "name" : "Jump",
+          "range": "Touch",
+          "castingTime": "Bonus Action",
+          "description": "You touch a willing creature. Once on each of its turns until the spell ends, that creature can jump up to 30 feet by spending 10 feet of movement."
+        }
+      ],
       "spellsKnown": 0,
-      "spellsPerDay": "Level 1 Rangers know 2 cantrips and prepare spells equal to WIS modifier (2) + half Ranger level (0) = 2 spells prepared. Spellcasting gained at level 1 (2024 rules)."
+      "spellsPerDay": 2
     },
-    "notes": "This is a level 1 Forest Gnome Ranger optimized for ranged combat with high Dexterity and Wisdom scores. The Archery fighting style and high DEX provide excellent accuracy with ranged weapons."
+    "notes": ""
   }
 }

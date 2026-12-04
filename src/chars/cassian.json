@@ -301,6 +301,7 @@
       "spellcastingAbility": "Charisma",
       "spellSaveDC": 12,
       "spellAttackBonus": 4,
+      "spellcastingModifier": 3,
       "cantrips": [
         {
           "name" : "Balde Ward",
@@ -354,8 +355,8 @@
         }
       ],
       "spellsKnown": 2,
-      "spellsPerDay": "1"
+      "spellsPerDay": "2"
     },
-    "notes": "This is a level 1 Forest Gnome Ranger optimized for ranged combat with high Dexterity and Wisdom scores. The Archery fighting style and high DEX provide excellent accuracy with ranged weapons."
+    "notes": ""
   }
 }

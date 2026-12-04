@@ -185,7 +185,7 @@ Variables:
 ## MongoDB character model
 
 `mongodb/models/characters.js` exports the Mongoose `Character` model (default)
-and `characterSchema` (named), based on `src/chars/gnome-ranger-character.json`.
+and `characterSchema` (named), based on `src/chars/bregan.json`.
 It preserves the top-level `character` wrapper and original field names, including
 weapon `Weight` and weapon proficiency `Simple`/`Martial`. Nested documents do not
 receive extra `_id` fields. Discord IDs are indexed but not unique, allowing more
