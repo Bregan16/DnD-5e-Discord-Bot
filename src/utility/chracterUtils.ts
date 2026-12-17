@@ -197,6 +197,7 @@ export const doAttackRoll = (
 	if (options?.advantage === 'disadvantage') {
 		diceBase = '2d20kl1';
 	}
+	console.log('## roll', `${diceBase} ${options?.buff ?? ''} ${options?.buffDice ?? ''} ${totalBonus}`);
 	return roll(`${diceBase} ${options?.buff ?? ''} ${options?.buffDice ?? ''} ${totalBonus}`);
 };
 

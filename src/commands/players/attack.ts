@@ -34,13 +34,13 @@ export default {
 		.addStringOption(option =>
 			option
 				.setName('melee_bonus')
-				.setDescription('Select a melee weapon to attack with.')
+				.setDescription('Select a melee weapon to attack with and than a Bonus/Malus.')
 				.setRequired(false)
 				.addChoices(...MELEE_WEAPON_LIST))
 		.addStringOption(option =>
 			option
 				.setName('ranged_bonus')
-				.setDescription('Select a ranged weapon to attack with.')
+				.setDescription('Select a ranged weapon to attack with and than a Bonus/Malus.')
 				.setRequired(false)
 				.addChoices(...RANGED_WEAPON_LIST)),
 
@@ -57,6 +57,14 @@ export default {
 			});
 			return;
 		}
+		if (interaction.options.data.length === 0) {
+			await interaction.reply({
+				content: 'No weapon selected.',
+				flags: MessageFlags.Ephemeral,
+			});
+			return;
+		}
+
 		let attackType = interaction.options.data[0].name;
 		let withBonusMalus = false;
 		const weaponType = interaction.options.data[0].value as string;

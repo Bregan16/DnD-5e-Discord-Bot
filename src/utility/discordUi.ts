@@ -45,11 +45,11 @@ export const createBonusMaldsRespondsData = (
 	};
 
 	if (diceBonusMalus[0] !== undefined) {
-		rollOptions.buff = diceBonusMalus[0];
+		rollOptions.buff = flatBonusMalus[0];
 	}
 
 	if (flatBonusMalus[0] !== undefined) {
-		rollOptions.buffDice = flatBonusMalus[0];
+		rollOptions.buffDice = diceBonusMalus[0];
 	}
 
 	if (advantageDisadvantage && advantageDisadvantage !== 'no') {
