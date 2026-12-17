@@ -3,7 +3,8 @@ import {
 	MessageFlags, ModalSubmitInteraction,
 	SlashCommandBuilder,
 } from 'discord.js';
-import {doAttackRoll, doDamageRoll} from '../../utility/chracterUtils';
+import { doAttackRoll, doDamageRoll } from '../../utility/chracterUtils';
+import { getWeapon } from '../../utility';
 import {
 	createBonusMaldsRespondsData,
 	getBuffModal,
@@ -86,6 +87,13 @@ export default {
 		const weapon = character.weapons.find(
 			entry => entry.name.toLocaleLowerCase() === weaponChoice.name.toLocaleLowerCase(),
 		);
+
+		console.log('## ', attackType, weaponType);
+		const weaponIndex = weaponChoice.value.toLowerCase();
+		void getWeapon(weaponIndex)
+			.then(weaponData => console.log('## weapon data', weaponData))
+			.catch(error => console.error('Failed to fetch weapon data:', error));
+
 		if (!weapon) {
 			await interaction.reply({
 				content: `You don't have a ${weaponChoice.name}.`,
@@ -94,7 +102,6 @@ export default {
 			return;
 		}
 
-		console.log('## ', attackType, weaponType);
 		if (!withBonusMalus) {
 			const userName = interaction.user.username;
 			const char = discordClient?.characters?.get(userName);
