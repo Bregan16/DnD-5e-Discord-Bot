@@ -37,7 +37,14 @@ const createSpellListEmbeds = (displayName: string, spells: ListSpell[]) => {
 	let currentLevel: number | undefined;
 	for (const spell of [...spells].sort((a, b) => a.level - b.level || a.name.localeCompare(b.name))) {
 		const heading = `## ${spell.level === 0 ? 'Cantrips' : `Level ${spell.level}`}\n`;
-		const line = `**${spell.name}** - (\`${spell.index}\`) - \`/${SLASH_COMMAND_LIST.SPELL} name:${spell.name}\`\n`;
+		let line = '';
+		if(displayName === 'Wizard') {
+			line = `**${spell.name}**\n`;
+		} else if(displayName === 'Bard' || displayName === 'Cleric' || displayName === 'Druid' || displayName === 'Sorcerer') {
+			line = `**${spell.name}** - (\`${spell.index}\`)\n`;
+		} else{
+			line = `**${spell.name}** - (\`${spell.index}\`) - \`/${SLASH_COMMAND_LIST.SPELL} name:${spell.name}\`\n`;
+		}
 		if (currentLevel !== spell.level || description.length + line.length > 3800) {
 			if (description) descriptions.push(description);
 			description = heading;
@@ -65,15 +72,15 @@ export default {
 				.setDescription('The class name, for example Wizard or Cleric.')
 				.setMaxLength(100)
 				.addChoices(
-					{ name: 'Barbarian', value: 'barbarian' },
+					// { name: 'Barbarian', value: 'barbarian' },
 					{ name: 'Bard', value: 'bard' },
 					{ name: 'Cleric', value: 'cleric' },
 					{ name: 'Druid', value: 'druid' },
-					{ name: 'Fighter', value: 'fighter' },
-					{ name: 'Monk', value: 'monk' },
+					// { name: 'Fighter', value: 'fighter' },
+					// { name: 'Monk', value: 'monk' },
 					{ name: 'Paladin', value: 'paladin' },
 					{ name: 'Ranger', value: 'ranger' },
-					{ name: 'Rogue', value: 'rogue' },
+					// { name: 'Rogue', value: 'rogue' },
 					{ name: 'Sorcerer', value: 'sorcerer' },
 					{ name: 'Warlock', value: 'warlock' },
 					{ name: 'Wizard', value: 'wizard' },
@@ -175,6 +182,7 @@ export default {
 			(total, embed) => total + (embed.title?.length ?? 0) + embed.description.length + embed.footer.text.length,
 			0,
 		);
+
 		if (embeds.length > 10 || totalLength > 6000) {
 			const text = `${displayName} Spell List\n\n${embeds.map(embed => embed.description).join('\n')}`;
 			await interaction.editReply({
