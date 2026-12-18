@@ -5,6 +5,7 @@
       "name": "Chrome Dulli",
       "player": "Dulli",
       "class": "Rogue 1",
+      "isDungeonMaster": false,
       "species": "Gnome",
       "subspecies": "Forest Gnome",
       "level": 1,
@@ -190,70 +191,126 @@
         "Martial": true
       }
     },
+    "weaponsGraphQL": [
+      {
+        "__typename": "Weapon",
+        "index": "scimitar",
+        "name": "Scimitar",
+        "description": null,
+        "equipment_categories": [
+          { "index": "martial-melee-weapons", "name": "Martial Melee Weapons" },
+          { "index": "martial-weapons", "name": "Martial Weapons" },
+          { "index": "melee-weapons", "name": "Melee Weapons" },
+          { "index": "weapons", "name": "Weapons" }
+        ],
+        "cost": { "quantity": 25, "unit": "gp" },
+        "weight": 3,
+        "properties": [
+          { "index": "finesse", "name": "Finesse" },
+          { "index": "light", "name": "Light" }
+        ],
+        "damage": {
+          "damage_dice": "1d6",
+          "damage_type": { "index": "slashing", "name": "Slashing" }
+        },
+        "two_handed_damage": null,
+        "range": { "normal": 5, "long": null },
+        "throw_range": null
+      },
+      {
+        "__typename": "Weapon",
+        "index": "shortsword",
+        "name": "Shortsword",
+        "description": null,
+        "equipment_categories": [
+          { "index": "martial-melee-weapons", "name": "Martial Melee Weapons" },
+          { "index": "martial-weapons", "name": "Martial Weapons" },
+          { "index": "melee-weapons", "name": "Melee Weapons" },
+          { "index": "weapons", "name": "Weapons" }
+        ],
+        "cost": { "quantity": 10, "unit": "gp" },
+        "weight": 2,
+        "properties": [
+          { "index": "finesse", "name": "Finesse" },
+          { "index": "light", "name": "Light" }
+        ],
+        "damage": {
+          "damage_dice": "1d6",
+          "damage_type": { "index": "piercing", "name": "Piercing" }
+        },
+        "two_handed_damage": null,
+        "range": { "normal": 5, "long": null },
+        "throw_range": null
+      },
+      {
+        "__typename": "Weapon",
+        "index": "longsword",
+        "name": "Longsword",
+        "description": null,
+        "equipment_categories": [
+          { "index": "martial-melee-weapons", "name": "Martial Melee Weapons" },
+          { "index": "martial-weapons", "name": "Martial Weapons" },
+          { "index": "melee-weapons", "name": "Melee Weapons" },
+          { "index": "weapons", "name": "Weapons" }
+        ],
+        "cost": { "quantity": 15, "unit": "gp" },
+        "weight": 3,
+        "properties": [ { "index": "versatile", "name": "Versatile" } ],
+        "damage": {
+          "damage_dice": "1d8",
+          "damage_type": { "index": "slashing", "name": "Slashing" }
+        },
+        "two_handed_damage": {
+          "damage_dice": "1d10",
+          "damage_type": { "index": "slashing", "name": "Slashing" }
+        },
+        "range": { "normal": 5, "long": null },
+        "throw_range": null
+      },
+      {
+        "__typename": "Weapon",
+        "index": "shortbow",
+        "name": "Shortbow",
+        "description": null,
+        "equipment_categories": [
+          { "index": "ranged-weapons", "name": "Ranged Weapons" },
+          { "index": "simple-ranged-weapons", "name": "Simple Ranged Weapons" },
+          { "index": "simple-weapons", "name": "Simple Weapons" },
+          { "index": "weapons", "name": "Weapons" }
+        ],
+        "cost": { "quantity": 25, "unit": "gp" },
+        "weight": 2,
+        "properties": [
+          { "index": "ammunition", "name": "Ammunition" },
+          { "index": "two-handed", "name": "Two-Handed" }
+        ],
+        "damage": {
+          "damage_dice": "1d6",
+          "damage_type": { "index": "piercing", "name": "Piercing" }
+        },
+        "two_handed_damage": null,
+        "range": { "normal": 80, "long": 320 },
+        "throw_range": null
+      }
+    ],
     "weapons": [
       {
-        "name": "scimitar",
-        "displayName": "Scimitar of speed",
-        "proficiency": "Martial",
-        "damage": "1d6",
-        "damageType": "Slashing",
-        "magic": 0,
-        "mastery": ["Nick"],
-        "properties": ["Finesse", "Light"],
-        "Weight": 3,
-        "cost": {
-          "gold": 25,
-          "silver": 0,
-          "copper": 0
-        }
+        "name": "Sickle"
       },
       {
-        "name": "shortsword",
-        "displayName": "Shortsword",
-        "proficiency": "martial",
-        "damage": "1d6",
-        "damageType": "Piercing",
-        "magic": 1,
-        "mastery": ["Vex"],
-        "properties": ["Finesse", "Light", "Magic"],
-        "Weight": 2,
-        "cost": {
-          "gold": 10,
-          "silver": 0,
-          "copper": 0
-        }
+        "name": "rapier"
       },
       {
-        "name": "longsword",
-        "displayName": "Longsword",
-        "proficiency": "martial",
-        "damage": "1d8",
-        "damageType": "Slashing",
-        "magic": 0,
-        "mastery": ["Sap"],
-        "properties": ["Versatile 1d10"],
-        "Weight": 3,
-        "cost": {
-          "gold": 15,
-          "silver": 0,
-          "copper": 0
-        }
+        "name": "scimitar"
       },
       {
-        "name": "shortbow",
-        "displayName": "Shortbow",
-        "proficiency": "Simple",
-        "damage": "1d6",
-        "damageType": "Piercing",
-        "magic": 1,
-        "mastery": ["Vex"],
-        "properties": ["Ammunition", "Two-handed", "Range 80/320", "Magic"],
-        "Weight": 2,
-        "cost": {
-          "gold": 25,
-          "silver": 0,
-          "copper": 0
-        }
+        "name": "shortsword"
+      },
+      {
+        "name": "longsword"
+      },
+      {
+        "name": "shortbow"
       }
     ],
     "classFeatures": [

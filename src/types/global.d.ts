@@ -52,6 +52,7 @@ declare global {
         name: string;
         player: string;
         class: string;
+        isDungeonMaster: boolean;
         species: string;
         subspecies: string;
         level: number;
@@ -101,6 +102,7 @@ declare global {
           martial: boolean;
         };
       };
+      weaponsGraphQL: any[];
       weapons: WeaponEntry[];
       classFeatures: Array<{
         name: string;

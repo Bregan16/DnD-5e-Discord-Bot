@@ -5,6 +5,7 @@
       "name": "Cassian",
       "player": "Walter",
       "class": "Paladin 1/ Warlock 1",
+      "isDungeonMaster": false,
       "species": "Human",
       "subspecies": "",
       "level": 2,
@@ -191,38 +192,62 @@
         "Martial": true
       }
     },
-    "weapons": [
+    "weaponsGraphQL": [
       {
-        "name": "longsword",
-        "displayName": "Longsword",
-        "proficiency": "Martial",
-        "damage": "1d8",
-        "damageType": "Slashing",
-        "magic": 0,
-        "mastery": ["Sap"],
-        "properties": ["Versatile 1d10"],
-        "Weight": 3,
-        "cost": {
-          "gold": 15,
-          "silver": 0,
-          "copper": 0
-        }
+        "__typename": "Weapon",
+        "index": "longsword",
+        "name": "Longsword",
+        "description": null,
+        "equipment_categories": [
+          { "index": "martial-melee-weapons", "name": "Martial Melee Weapons" },
+          { "index": "martial-weapons", "name": "Martial Weapons" },
+          { "index": "melee-weapons", "name": "Melee Weapons" },
+          { "index": "weapons", "name": "Weapons" }
+        ],
+        "cost": { "quantity": 15, "unit": "gp" },
+        "weight": 3,
+        "properties": [ { "index": "versatile", "name": "Versatile" } ],
+        "damage": {
+          "damage_dice": "1d8",
+          "damage_type": { "index": "slashing", "name": "Slashing" }
+        },
+        "two_handed_damage": {
+          "damage_dice": "1d10",
+          "damage_type": { "index": "slashing", "name": "Slashing" }
+        },
+        "range": { "normal": 5, "long": null },
+        "throw_range": null
       },
       {
-        "name": "javelin",
-        "displayName": "Javelin",
-        "proficiency": "Simple",
-        "damage": "1d6",
-        "damageType": "Piercing",
-        "magic": 0,
-        "mastery": ["Slow"],
-        "properties": ["Light", "Thrown 30/120"],
-        "Weight": 2,
-        "cost": {
-          "gold": 5,
-          "silver": 0,
-          "copper": 0
-        }
+        "__typename": "Weapon",
+        "index": "javelin",
+        "name": "Javelin",
+        "description": null,
+        "equipment_categories": [
+          { "index": "melee-weapons", "name": "Melee Weapons" },
+          { "index": "simple-melee-weapons", "name": "Simple Melee Weapons" },
+          { "index": "simple-weapons", "name": "Simple Weapons" },
+          { "index": "weapons", "name": "Weapons" }
+        ],
+        "cost": { "quantity": 5, "unit": "sp" },
+        "weight": 2,
+        "properties": [ { "index": "thrown", "name": "Thrown" } ],
+        "damage": {
+          "damage_dice": "1d6",
+          "damage_type": { "index": "piercing", "name": "Piercing" }
+        },
+        "two_handed_damage": null,
+        "range": { "normal": 5, "long": null },
+        "throw_range": { "normal": 30, "long": 120 }
+      }
+
+    ],
+    "weapons": [
+      {
+        "name": "longsword"
+      },
+      {
+        "name": "javelin"
       }
     ],
     "classFeatures": [

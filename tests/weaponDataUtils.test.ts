@@ -47,7 +47,7 @@ describe('getWeapon', () => {
 		jest.spyOn(globalThis, 'fetch').mockResolvedValue(
 			new Response(JSON.stringify({ errors: [{ message: 'API error' }] })),
 		);
-		await expect(getWeapon('longsword')).rejects.toThrow('API error');
+		await expect(getWeapon('unavailable-weapon')).rejects.toThrow('API error');
 	});
 
 	it('rejects an empty index without making a request', async () => {

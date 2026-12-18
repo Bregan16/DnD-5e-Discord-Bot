@@ -5,6 +5,7 @@
       "name": "Thalor Schattenhain",
       "player": "Sven",
       "class": "Druid 2",
+      "isDungeonMaster": false,
       "species": "Human",
       "subspecies": "",
       "level": 2,
@@ -183,38 +184,61 @@
         "Martial": true
       }
     },
-    "weapons": [
+    "weaponsGraphQL": [
       {
-        "name": "shortbow",
-        "displayName": "Shortbow",
-        "proficiency": "Simple",
-        "damage": "1d6",
-        "damageType": "Piercing",
-        "magic": 1,
-        "mastery": ["Vex"],
-        "properties": ["Ammunition", "Two-handed", "Range 80/320", "Magic"],
-        "Weight": 2,
-        "cost": {
-          "gold": 25,
-          "silver": 0,
-          "copper": 0
-        }
+        "__typename": "Weapon",
+        "index": "sickle",
+        "name": "Sickle",
+        "description": null,
+        "equipment_categories": [
+          { "index": "melee-weapons", "name": "Melee Weapons" },
+          { "index": "simple-melee-weapons", "name": "Simple Melee Weapons" },
+          { "index": "simple-weapons", "name": "Simple Weapons" },
+          { "index": "weapons", "name": "Weapons" }
+        ],
+        "cost": { "quantity": 1, "unit": "gp" },
+        "weight": 2,
+        "properties": [ { "index": "light", "name": "Light" } ],
+        "damage": {
+          "damage_dice": "1d4",
+          "damage_type": { "index": "slashing", "name": "Slashing" }
+        },
+        "two_handed_damage": null,
+        "range": { "normal": 5, "long": null },
+        "throw_range": null
       },
       {
-        "name": "Sickle",
-        "displayName": "Scimitar of speed",
-        "proficiency": "Martial",
-        "damage": "1d4",
-        "damageType": "Slashing",
-        "magic": 0,
-        "mastery": ["Nick"],
-        "properties": ["Light"],
-        "Weight": 2,
-        "cost": {
-          "gold": 1,
-          "silver": 0,
-          "copper": 0
-        }
+        "__typename": "Weapon",
+        "index": "shortbow",
+        "name": "Shortbow",
+        "description": null,
+        "equipment_categories": [
+          { "index": "ranged-weapons", "name": "Ranged Weapons" },
+          { "index": "simple-ranged-weapons", "name": "Simple Ranged Weapons" },
+          { "index": "simple-weapons", "name": "Simple Weapons" },
+          { "index": "weapons", "name": "Weapons" }
+        ],
+        "cost": { "quantity": 25, "unit": "gp" },
+        "weight": 2,
+        "properties": [
+          { "index": "ammunition", "name": "Ammunition" },
+          { "index": "two-handed", "name": "Two-Handed" }
+        ],
+        "damage": {
+          "damage_dice": "1d6",
+          "damage_type": { "index": "piercing", "name": "Piercing" }
+        },
+        "two_handed_damage": null,
+        "range": { "normal": 80, "long": 320 },
+        "throw_range": null
+      }
+    ],
+    "weapons": [
+      {
+        "name": "shortbow"
+      },
+      {
+        "name": "Sickle"
       }
     ],
     "classFeatures": [

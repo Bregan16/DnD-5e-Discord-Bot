@@ -5,6 +5,7 @@
       "name": "Meister Dulli",
       "player": "Peter",
       "class": "Dungeon Master",
+      "isDungeonMaster": true,
       "species": "Human",
       "subspecies": "",
       "level": 2,
@@ -190,72 +191,7 @@
         "Martial": true
       }
     },
-    "weapons": [
-      {
-        "name": "scimitar",
-        "displayName": "Scimitar of speed",
-        "proficiency": "Martial",
-        "damage": "1d6",
-        "damageType": "Slashing",
-        "magic": 0,
-        "mastery": ["Nick"],
-        "properties": ["Finesse", "Light"],
-        "Weight": 3,
-        "cost": {
-          "gold": 25,
-          "silver": 0,
-          "copper": 0
-        }
-      },
-      {
-        "name": "shortsword",
-        "displayName": "Shortsword",
-        "proficiency": "martial",
-        "damage": "1d6",
-        "damageType": "Piercing",
-        "magic": 1,
-        "mastery": ["Vex"],
-        "properties": ["Finesse", "Light", "Magic"],
-        "Weight": 2,
-        "cost": {
-          "gold": 10,
-          "silver": 0,
-          "copper": 0
-        }
-      },
-      {
-        "name": "longsword",
-        "displayName": "Longsword",
-        "proficiency": "martial",
-        "damage": "1d8",
-        "damageType": "Slashing",
-        "magic": 0,
-        "mastery": ["Sap"],
-        "properties": ["Versatile 1d10"],
-        "Weight": 3,
-        "cost": {
-          "gold": 15,
-          "silver": 0,
-          "copper": 0
-        }
-      },
-      {
-        "name": "shortbow",
-        "displayName": "Shortbow",
-        "proficiency": "Simple",
-        "damage": "1d6",
-        "damageType": "Piercing",
-        "magic": 1,
-        "mastery": ["Vex"],
-        "properties": ["Ammunition", "Two-handed", "Range 80/320", "Magic"],
-        "Weight": 2,
-        "cost": {
-          "gold": 25,
-          "silver": 0,
-          "copper": 0
-        }
-      }
-    ],
+    "weapons": [],
     "classFeatures": [
       {
         "name": "Spellcasting",

@@ -1,4 +1,5 @@
 import { roll } from 'roll-parser';
+import type { WeaponData } from './weaponDataUtils';
 
 export const getProficiencyBonus = (
 	char: CharacterEntry['character'] | undefined,
@@ -145,17 +146,14 @@ export const doAbilityCheck = (
 };
 
 const totalCombatBonus = (
-	character: CharacterEntry['character'] | undefined,
-	weapon: WeaponEntry | undefined,
+	character: CharacterEntry['character'],
+	weapon: WeaponData,
+	ownedWeapon?: WeaponEntry,
 	addAbilityModifier: boolean = true,
 	addProficient: boolean = true,
 ) => {
-	if (!character || !weapon) {
-		return 0;
-	}
-	const properties = weapon?.properties.map(property => property.toLocaleLowerCase());
-	const isRanged = properties.some(property => property.startsWith('range'));
-	const isFinesse = properties?.includes('finesse');
+	const isRanged = weapon.equipment_categories.some(category => category.index === 'ranged-weapons');
+	const isFinesse = weapon.properties?.some(property => property.index === 'finesse');
 	const strengthModifier = character.abilityScores.strength.modifier;
 	const dexterityModifier = character.abilityScores.dexterity.modifier;
 	const abilityModifier = isRanged
@@ -165,31 +163,27 @@ const totalCombatBonus = (
 			: strengthModifier;
 	const weaponProficiencies = character.combatStats.weapon_proficiencies;
 	const isProficient = Object.entries(weaponProficiencies).some(
-		([category, proficient]) => category.toLocaleLowerCase() === weapon.proficiency.toLocaleLowerCase() && proficient,
+		([category, proficient]) => proficient && weapon.equipment_categories.some(
+			weaponCategory => weaponCategory.index === `${category.toLowerCase()}-weapons`,
+		),
 	);
 	const proficiencyBonus = isProficient ? character.basicInfo.proficiencyBonus : 0;
-	const magicBonus = weapon?.magic ?? 0;
+	const magicBonus = ownedWeapon?.magic ?? 0;
 	console.log('## totalBonus \n abilityModifier, proficiencyBonus, magicBonus \n',  abilityModifier , proficiencyBonus , magicBonus);
 	return `+${(addAbilityModifier ? abilityModifier : 0)} +${(addProficient ? proficiencyBonus : 0)} +${magicBonus}`;
 };
 
 export const doAttackRoll = (
-	character: CharacterEntry['character'] | undefined,
-	weaponName: string,
+	character: CharacterEntry['character'],
+	weapon: WeaponData,
+	ownedWeapon?: WeaponEntry,
 	options?: {
 		buff: string;
 		buffDice: string;
 		advantage: 'advantage' | 'disadvantage' | 'no';
 	},
 ): ReturnType<typeof roll> => {
-	if (!character) {
-		return roll('0');
-	}
-	const weapon = character.weapons.find(w => w.name.toLocaleLowerCase() === weaponName);
-	if (!weapon) {
-		throw new Error(`Weapon ${weaponName} not found`);
-	}
-	const totalBonus = totalCombatBonus(character, weapon);
+	const totalBonus = totalCombatBonus(character, weapon, ownedWeapon);
 	let diceBase = '1d20';
 	if (options?.advantage === 'advantage') {
 		diceBase = '2d20kh1';
@@ -202,17 +196,14 @@ export const doAttackRoll = (
 };
 
 export const doDamageRoll = (
-	character: CharacterEntry['character'] | undefined,
-	weaponName: string,
+	character: CharacterEntry['character'],
+	weapon: WeaponData,
+	ownedWeapon?: WeaponEntry,
 	addAbilityModifier: boolean = true,
 ): ReturnType<typeof roll> => {
-	if (!character) {
-		return roll('0');
+	if (!weapon.damage) {
+		throw new Error(`No damage data found for weapon ${weapon.name}`);
 	}
-	const weapon = character.weapons.find(w => w.name.toLocaleLowerCase() === weaponName);
-	if (!weapon) {
-		throw new Error(`Weapon ${weaponName} not found`);
-	}
-	const totalBonus = totalCombatBonus(character, weapon, addAbilityModifier, false);
-	return roll(`${weapon.damage} ${totalBonus}`);
+	const totalBonus = totalCombatBonus(character, weapon, ownedWeapon, addAbilityModifier, false);
+	return roll(`${weapon.damage.damage_dice} ${totalBonus}`);
 };

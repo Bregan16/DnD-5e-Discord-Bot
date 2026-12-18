@@ -50,12 +50,23 @@ const weaponQuery = `
 			}
 		}
 	}`;
+const weaponStore: Record<string, WeaponData> = {};
 
 export async function getWeapon(index: string): Promise<WeaponData | null> {
 	if (!index.trim()) {
 		throw new Error('Weapon index must not be empty');
 	}
 
+	if (weaponStore[index]) {
+		console.log('## weaponData from store', weaponStore[index]?.name );
+		return weaponStore[index];
+	}
+
 	const result = await GraphQLClient<WeaponQueryResult>(weaponQuery, false, { index });
-	return result.equipment?.__typename === 'Weapon' ? result.equipment : null;
+	const weaponData = result.equipment?.__typename === 'Weapon' ? result.equipment : null;
+	if (weaponData) {
+		weaponStore[index] = weaponData;
+	}
+	console.log('## weaponData from GraphQLClient', weaponData?.name );
+	return weaponData;
 }

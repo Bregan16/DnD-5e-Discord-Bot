@@ -47,6 +47,6 @@ export default async function CharacterManager(discordClient: DiscordClient, roo
 			advantage: false
 		};
 		discordClient.characters.set(parsedData.character.basicInfo.discordId, parsedData);
-		console.log('## Load character:', parsedData.character.basicInfo)
+		console.log('## Load character: ', parsedData.character.basicInfo.name)
 	}
 }

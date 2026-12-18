@@ -16,6 +16,10 @@ import {
 	SLASH_COMMAND_LIST,
 } from '../../utility/const';
 
+const weaponChoices = [...MELEE_WEAPON_LIST, ...RANGED_WEAPON_LIST];
+
+const getWeaponIndex = (name: string) => name.toLowerCase().replace(/\s+/g, '-');
+
 export default {
 	data: new SlashCommandBuilder()
 		.setName(SLASH_COMMAND_LIST.ATTACK)
@@ -58,6 +62,8 @@ export default {
 			});
 			return;
 		}
+		const isDungeonMaster = character.basicInfo.isDungeonMaster;
+
 		if (interaction.options.data.length === 0) {
 			await interaction.reply({
 				content: 'No weapon selected.',
@@ -74,8 +80,7 @@ export default {
 			withBonusMalus = true;
 		}
 
-		const weaponChoice = [...MELEE_WEAPON_LIST, ...RANGED_WEAPON_LIST]
-			.find(({ value }) => value === weaponType);
+		const weaponChoice = weaponChoices.find(({ value }) => value === weaponType);
 		if (!weaponChoice) {
 			await interaction.reply({
 				content: 'The selected weapon is not recognized.',
@@ -84,36 +89,38 @@ export default {
 			return;
 		}
 
-		const weapon = character.weapons.find(
-			entry => entry.name.toLocaleLowerCase() === weaponChoice.name.toLocaleLowerCase(),
+		const selectedWeapon = weaponChoice.value.toLowerCase();
+		const weaponInBag = character.weapons.find(
+			entry => entry.name.toLocaleLowerCase() === selectedWeapon
+				|| entry.name.toLocaleLowerCase() === weaponChoice.name.toLocaleLowerCase(),
 		);
 
-		console.log('## ', attackType, weaponType);
-		const weaponIndex = weaponChoice.value.toLowerCase();
-		void getWeapon(weaponIndex)
-			.then(weaponData => console.log('## weapon data', weaponData))
-			.catch(error => console.error('Failed to fetch weapon data:', error));
-
-		if (!weapon) {
+		if (!weaponInBag && !isDungeonMaster) {
 			await interaction.reply({
 				content: `You don't have a ${weaponChoice.name}.`,
 				flags: MessageFlags.Ephemeral,
 			});
 			return;
 		}
-
+		const weaponData = await this.loadWeapon(interaction, weaponChoice.name);
+		if (!weaponData) {
+			await interaction.reply({
+				content: 'No data for selected weapon.',
+				flags: MessageFlags.Ephemeral,
+			});
+			return;
+		}
 		if (!withBonusMalus) {
-			const userName = interaction.user.username;
-			const char = discordClient?.characters?.get(userName);
-			const character = char?.character;
-			const rollResult = doAttackRoll(character, weaponType);
+			await interaction.deferReply();
+			console.log('## ', attackType, weaponType);
+			const rollResult = doAttackRoll(character, weaponData, weaponInBag);
 			const isExtraAttack = false; // If extra attack with a Light weapon
-			const damageRollResult = doDamageRoll(character, weaponType, !isExtraAttack);
-			const content = `${character?.basicInfo.name}, **attack** with a ${weapon.displayName}, the result is: **${rollResult.rendered}**, damage: **${damageRollResult.rendered}**`;
+			const damageRollResult = doDamageRoll(character, weaponData, weaponInBag, !isExtraAttack);
+			const content = `${character?.basicInfo.name}, **attack** with a ${weaponData.name}, the result is: **${rollResult.rendered}**, damage: **${damageRollResult.rendered}**`;
 			await this.output(interaction, content);
 		} else {
 			const commandName = interaction.commandName;
-			const modal = await getBuffModal(`${CUSTOM_COMMAND_SPLIT}${commandName}_${weapon.name}`);
+			const modal = await getBuffModal(`${CUSTOM_COMMAND_SPLIT}${commandName}_${weaponData.name}`);
 			await interaction.showModal(modal);
 		}
 	},
@@ -131,28 +138,78 @@ export default {
 
 		const char = discordClient?.characters?.get(userName);
 		const character = char?.character;
-		console.log('## ddd', rollOptions, diceBonusMalus, flatBonusMalus, advantageDisadvantage);
-		const rollResult = doAttackRoll(character, options.weapon, rollOptions);
-		const isExtraAttack = false; // If extra attack with a Light weapon
-		const damageRollResult = doDamageRoll(character, options.weapon, !isExtraAttack);
+		if (!character) {
+			await interaction.reply({
+				content: 'No character found for your Discord account.',
+				flags: MessageFlags.Ephemeral,
+			});
+			return;
+		}
+		const isDungeonMaster = character.basicInfo.isDungeonMaster;
 
-		const weapon = character?.weapons.find(
+		const weaponInBag = character?.weapons.find(
 			entry => entry.name.toLocaleLowerCase() === options.weapon.toLocaleLowerCase(),
 		);
 
+		const weaponChoice = weaponChoices.find(choice =>
+			choice.value.toLowerCase() === options.weapon.toLowerCase()
+			|| choice.name.toLowerCase() === options.weapon.toLowerCase(),
+		);
+		if (!weaponChoice) {
+			await interaction.reply({ content: 'The selected weapon is not recognized.', flags: MessageFlags.Ephemeral });
+			return;
+		}
+
+		if (!weaponInBag && !isDungeonMaster) {
+			await interaction.reply({
+				content: `You don't have a ${weaponChoice.name}.`,
+				flags: MessageFlags.Ephemeral,
+			});
+			return;
+		}
+		await interaction.deferReply();
+		const weaponData = await this.loadWeapon(interaction, weaponChoice.name);
+		if (!weaponData) {
+			await interaction.reply({
+				content: 'No data for selected weapon.',
+				flags: MessageFlags.Ephemeral,
+			});
+			return;
+		}
+		console.log('## ddd', rollOptions, diceBonusMalus, flatBonusMalus, advantageDisadvantage);
+		const rollResult = doAttackRoll(character, weaponData, weaponInBag, rollOptions);
+		const isExtraAttack = false; // If extra attack with a Light weapon
+		const damageRollResult = doDamageRoll(character, weaponData, weaponInBag, !isExtraAttack);
+
 		let content = '';
 		if (diceBonusMalus.length === 0 && flatBonusMalus.length === 0) {
-			content = `${character?.basicInfo.name}, **attack** with a ${weapon?.displayName}${advantageDisadvantage !== 'no' ? ' and with ' + advantageDisadvantage : ''}, the result is: **${rollResult.rendered}**, damage: **${damageRollResult.rendered}**`;
+			content = `${character?.basicInfo.name}, **attack** with a ${weaponData?.name}${advantageDisadvantage !== 'no' ? ' and with ' + advantageDisadvantage : ''}, the result is: **${rollResult.rendered}**, damage: **${damageRollResult.rendered}**`;
 		}
 		else {
-			content = `${character?.basicInfo.name}, **attack** with a ${weapon?.displayName} with a ${isDebuff ? 'de' : ''}buff of ${rollOptions.buff} ${rollOptions.buffDice}, ${advantageDisadvantage !== 'no' ? 'and ' + advantageDisadvantage + ', ' : ''}the result is: **${rollResult.rendered}**, damage: **${damageRollResult.rendered}**`;
+			content = `${character?.basicInfo.name}, **attack** with a ${weaponData?.name} with a ${isDebuff ? 'de' : ''}buff of ${rollOptions.buff} ${rollOptions.buffDice}, ${advantageDisadvantage !== 'no' ? 'and ' + advantageDisadvantage + ', ' : ''}the result is: **${rollResult.rendered}**, damage: **${damageRollResult.rendered}**`;
 		}
 		await this.output(interaction, content);
 	},
 
+	async loadWeapon(interaction: ChatInputCommandInteraction | ModalSubmitInteraction, name: string) {
+		try {
+			const weaponData = await getWeapon(getWeaponIndex(name));
+			if (!weaponData?.damage) {
+				await interaction.editReply({ content: `Weapon data for ${name} is unavailable.` });
+				return null;
+			}
+			return weaponData;
+		}
+		catch (error) {
+			console.error('Failed to fetch weapon data:', error);
+			await interaction.editReply({ content: 'Weapon information is currently unavailable. Please try again later.' });
+			return null;
+		}
+	},
+
 	async output(interaction: ChatInputCommandInteraction | ModalSubmitInteraction, content: string) {
 		try {
-			await interaction.reply({
+			await interaction.editReply({
 				content,
 				components: [],
 			});

@@ -190,38 +190,63 @@
         "Simple": true
       }
     },
+    "weaponsGraphQL": [
+      {
+        "__typename": "Weapon",
+        "index": "dagger",
+        "name": "Dagger",
+        "description": null,
+        "equipment_categories": [
+          { "index": "melee-weapons", "name": "Melee Weapons" },
+          { "index": "simple-melee-weapons", "name": "Simple Melee Weapons" },
+          { "index": "simple-weapons", "name": "Simple Weapons" },
+          { "index": "weapons", "name": "Weapons" }
+        ],
+        "cost": { "quantity": 2, "unit": "gp" },
+        "weight": 1,
+        "properties": [
+          { "index": "finesse", "name": "Finesse" },
+          { "index": "light", "name": "Light" },
+          { "index": "thrown", "name": "Thrown" }
+        ],
+        "damage": {
+          "damage_dice": "1d4",
+          "damage_type": { "index": "piercing", "name": "Piercing" }
+        },
+        "two_handed_damage": null,
+        "range": { "normal": 5, "long": null },
+        "throw_range": { "normal": 20, "long": 60 }
+      },
+      { "name": "rapier", "displayName": "Rapier", "magic": 0 },
+      {
+        "__typename": "Weapon",
+        "index": "rapier",
+        "name": "Rapier",
+        "description": null,
+        "equipment_categories": [
+          { "index": "martial-melee-weapons", "name": "Martial Melee Weapons" },
+          { "index": "martial-weapons", "name": "Martial Weapons" },
+          { "index": "melee-weapons", "name": "Melee Weapons" },
+          { "index": "weapons", "name": "Weapons" }
+        ],
+        "cost": { "quantity": 25, "unit": "gp" },
+        "weight": 2,
+        "properties": [ { "index": "finesse", "name": "Finesse" } ],
+        "damage": {
+          "damage_dice": "1d8",
+          "damage_type": { "index": "piercing", "name": "Piercing" }
+        },
+        "two_handed_damage": null,
+        "range": { "normal": 5, "long": null },
+        "throw_range": null
+      }
+    ],
     "weapons": [
       {
-        "name": "dagger",
-        "displayName": "Dagger",
-        "proficiency": "Simple",
-        "damage": "1d4",
-        "damageType": "Piercing",
-        "magic": 0,
-        "mastery": ["Nick"],
-        "properties": ["Finesse", "Light", "Thrown 80/320"],
-        "Weight": 1,
-        "cost": {
-          "gold": 2,
-          "silver": 0,
-          "copper": 0
-        }
+        "name": "dagger"
       },
       {
-        "name": "rapier",
-        "displayName": "Rapier",
-        "proficiency": "Martial",
-        "damage": "1d8",
-        "damageType": "Piercing",
-        "magic": 0,
-        "mastery": ["Vex"],
-        "properties": ["Finesse"],
-        "Weight": 2,
-        "cost": {
-          "gold": 25,
-          "silver": 0,
-          "copper": 0
-        }
+        "name": "rapier"
       }
     ],
     "classFeatures": [
